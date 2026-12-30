@@ -18,6 +18,11 @@ mongoose.connect(process.env.MONGODB_URI).then(function(){
 
 const credential = mongoose.model("credential",{},"bulkmail")
 
+app.use((req, res, next) => {
+    console.log("Incoming Request:", req.method, req.url)
+    next()
+})
+
 app.post("/sendemail",function(req,res){
 
     var msg = req.body.msg
@@ -63,6 +68,7 @@ new Promise(async function(resolve,reject){
 })
     
 })
-app.listen(5000,() => {
-    console.log('server is running on port 5000')
+
+app.listen(process.env.PORT || 5000, () => {
+    console.log("Server is running")
 })

@@ -1,3 +1,4 @@
+require('dotenv').config()
 const express = require('express')
 const cors = require('cors')
 const app = express()
@@ -8,7 +9,7 @@ dns.setServers(['8.8.8.8', '1.1.1.1'])
 app.use(cors())
 app.use(express.json())
 
-mongoose.connect("mongodb+srv://VinonixAdmin:vionix_99_admin@cluster0.tac8cnk.mongodb.net/passkey").then(function(){
+mongoose.connect(process.env.MONGODB_URI).then(function(){
     console.log("connected to database")
 }).catch(function(err){
     console.log("error in connecting to database")

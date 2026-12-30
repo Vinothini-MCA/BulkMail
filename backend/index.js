@@ -46,7 +46,7 @@ new Promise(async function(resolve,reject){
     resolve("success")
     }
     catch(err){
-        reject("failed")
+        reject(err)
     }
     }).then(function(){
         res.send(true)

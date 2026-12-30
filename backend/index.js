@@ -46,11 +46,14 @@ new Promise(async function(resolve,reject){
     resolve("success")
     }
     catch(err){
+
+        console.log("Email Sending Error:", err)
         reject(err)
     }
     }).then(function(){
         res.send(true)
-    }).catch(function(){
+    }).catch(function(err){
+        console.log("Mail Error:", err)
         res.send(false)
     })
 
